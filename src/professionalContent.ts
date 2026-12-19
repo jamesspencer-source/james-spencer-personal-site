@@ -1,21 +1,34 @@
-// Current public scope combines the linked resume and James's approved site facts.
-// Do not infer budget totals, headcounts, floor area, or measured outcomes.
-export const roleLinks = [
-  { id: "laboratories", label: "Laboratories" },
-  { id: "community-phages", label: "Community Phages" },
-  { id: "lmnop", label: "LMNOP" },
+// Public role details only. The two headcounts describe researchers and staff supported.
+export const responsibilities = [
+  {
+    title: "Funding and purchasing",
+    description: "I work with each investigator to project staffing costs, review spending across funding sources and decide when the lab can make a major purchase.",
+  },
+  {
+    title: "Hiring and onboarding",
+    description: "I lead staff searches and interviews, arrange visits for prospective postdocs and coordinate start dates, training and lab access for new hires.",
+  },
+  {
+    title: "Equipment and facilities",
+    description: "I compare quotes, coordinate renovations and equipment installations, and manage service contracts so the lab has a plan for repairs.",
+  },
+  {
+    title: "Research compliance",
+    description: "I coordinate biosafety and animal care committee submissions, keep training records current and prepare the labs for inspections.",
+  },
 ] as const;
 
-export const expertise = [
-  { title: "Budgets & financial planning", description: "Manages budgets, purchasing, and spending across funding sources. Works with investigators on staffing costs, spending priorities, and the timing of major purchases." },
-  { title: "Hiring & personnel operations", description: "Leads recruitment and selection for staff roles. Coordinates postdoctoral candidate visits, onboarding, access, and start-date preparation, and supports day-to-day personnel administration." },
-  { title: "Capital equipment, vendors & facilities", description: "Coordinates capital equipment purchases, vendor relationships, service contracts, installations, renovations, and facilities requests. Plans service coverage and purchasing around each laboratory's research needs." },
-  { title: "Internal compliance & research administration", description: "Maintains laboratory compliance documentation, coordinates COMS and IACUC submissions and records, and supports lab-specific training, biosafety preparation, and inspections." },
-] as const;
-
-export const programPhases = [
-  { title: "Plan", description: "Funding coordination, budgeting, recruitment, hiring, and the annual program schedule." },
-  { title: "Prepare", description: "Participant onboarding, access, lab setup, supplies, equipment, biosafety preparation, and instructor support." },
-  { title: "Deliver", description: "Student and instructor support, field trips, partner visits, purchasing, and daily program logistics." },
-  { title: "Close", description: "Participant offboarding, spending reconciliation, materials closeout, and laboratory reset." },
+export const internship = [
+  {
+    title: "Before the summer",
+    description: "I coordinate funding, recruitment and hiring. I also arrange lab access, equipment, supplies and biosafety training for students and instructors.",
+  },
+  {
+    title: "During the eight weeks",
+    description: "I keep the lab supplied, help students and instructors with day-to-day issues and arrange field trips and visits with program partners.",
+  },
+  {
+    title: "After the poster session",
+    description: "I reconcile program expenses, coordinate student departures and reset the lab for its next use.",
+  },
 ] as const;

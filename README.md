@@ -1,6 +1,6 @@
 # James M. Spencer Personal Site
 
-Premium one-page professional site for GitHub Pages, built with Vite, React, and TypeScript.
+Personal profile and work history for GitHub Pages, built with Vite, React, and TypeScript.
 
 ## Local development
 
@@ -31,22 +31,19 @@ The check script runs source guardrails, TypeScript, and the production build. I
 
 ## Content and assets
 
-- Current public copy lives in `src/App.tsx` and `src/professionalContent.ts`.
-- UI and section composition live in `src/App.tsx`
-- Global styling and motion-ready layout rules live in `src/styles.css`
-- Public assets live in `public/assets/`
+- `src/App.tsx` contains the first-person profile, laboratory affiliations, program information and contact links.
+- `src/professionalContent.ts` contains the expandable notes.
+- `src/components/ConferenceAtlas.tsx` contains the meeting details and renders the map only on request. The 2027 meeting is in planning.
+- `src/styles.css` and `src/conference-atlas.css` set the typography and layout. Vite bundles DM Sans and Instrument Serif locally. The license notices are in `public/assets/font-licenses.txt`.
 
-Current public assets:
+The opening pairs James’s name with the original full-frame portrait. Keep the
+portrait and its three approved sizes under `public/assets/images/` unchanged.
+The monogram, Boston postmark and bacteriophage illustration are original SVGs.
+The link preview is `public/og.png`, rendered from `public/assets/images/social-preview.svg`.
 
-- Social preview: `public/assets/images/social-preview.svg`
-- Resume PDF: `public/assets/resume/james-m-spencer-resume.pdf`
-- Favicon: `public/assets/favicon.svg`
-- Hero photograph: `public/assets/images/hms-quad-brett-wharton.jpg`
-- Contact headshot: `public/assets/images/james-m-spencer-studio-headshot.jpg`
-
-The opening uses James's selected real HMS Quad photograph by Brett Wharton,
-with visible credit and the two-column layout reviewed on October 3, 2026.
-Source and license details are in `docs/2026-10-hms-quad-hero.md`.
+The laboratory section credits Brett Wharton beside the HMS Quad photograph.
+Source and license details are in `docs/2026-10-hms-quad-hero.md`. The conference
+photograph shows James at UCSF Mission Bay on April 21, 2026.
 
 The rejected generated campus aerial and all nine day/dusk/night derivatives
 remain excluded. Do not restore these files, reuse them under other names, or
@@ -54,8 +51,6 @@ add a generated skyline as a substitute. The asset checks block their
 fingerprints as well as their previous paths.
 
 Resume source note: on October 3, 2026, James asked to keep using the existing public resume while he prepares a new version. The linked PDF matches his local Public 2026 resume byte for byte and is preserved. Replace it when he supplies the new approved public version; do not relabel the existing PDF as revised.
-
-Portrait asset policy: the contact section should use the approved studio headshot and its responsive derivatives only. Do not replace it with a narrow portrait export.
 
 `npm run check:site` verifies native fragment targets, deferred map loading, rejected image fingerprints, and checksums for the original portrait and its approved full-frame derivatives. See `docs/2026-09-editorial-rebuild.md` for the review comparison and evidence boundaries.
 
