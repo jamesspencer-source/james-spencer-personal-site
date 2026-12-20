@@ -22,16 +22,19 @@ function visit(node) {
 visit(file);
 assert.equal(headings, 1, "One primary heading is required");
 assert.equal(new Set(ids).size, ids.length, "Duplicate DOM ids");
-for (const anchor of [...anchors, "overview", "work", "contact", "background", "laboratories", "community-phages", "lmnop"]) assert(ids.includes(anchor), `Missing anchor: ${anchor}`);
+for (const anchor of [...anchors, "overview", "work", "contact", "background", "laboratories", "community-phages", "lmnop", "archive", "main-content"]) assert(ids.includes(anchor), `Missing anchor: ${anchor}`);
 assert(!/preventDefault|replaceState|ScrollTrigger/.test(app), "Keep role links native and the page free of scroll traps");
-assert(/lazy\(\(\) => import\("\.\/components\/ConferenceAtlas"\)\)/.test(app), "Load the map outside the initial page path");
+const atlas = read("src/components/ConferenceAtlas.tsx");
+assert(atlas.includes('lazy(() => import("./ConferenceMap"))'), "Load the map outside the initial page path");
+assert(!/d3-geo|us-atlas|topojson-client/.test(app + atlas), "Keep the geometry code out of the initial render");
+assert(atlas.includes('viewBox="0 38 1000 628"') && atlas.includes('IntersectionObserver'), "Reserve space before drawing the map");
 assert(!/from ["'].*OperationsVisuals/.test(app), "Do not reintroduce the eager legacy graphics bundle");
 assert(!/setDaypart|className="lighting"|Architectural visualization/.test(app), "Do not restore rejected image controls or captions");
 assert(app.includes("Approximately 20–22 members") && app.includes("Approximately 18–20 members"), "Keep James's confirmed lab population ranges");
 assert(app.includes("Lab members supported"), "Do not present supported lab populations as direct reports");
-assert(read("src/components/ConferenceAtlas.tsx").includes("2027 · In planning"), "Distinguish the planned DC conference from previous meetings");
+assert(read("src/meetings.ts").includes("2027 · In planning"), "Distinguish the planned DC conference from previous meetings");
 assert(!css.includes("65svh"), "Do not reintroduce viewport-sized program steps");
-assert(read("src/components/ConferenceAtlas.tsx").includes("location.facts.map"), "Conference selections must include meeting context, not only city and year");
+assert(atlas.includes("location.facts.map"), "Conference selections must include meeting context, not only city and year");
 
 // A framing correction must never silently substitute or modify the approved portrait.
 const portraits = {
@@ -45,7 +48,7 @@ for (const [name, expected] of Object.entries(portraits)) {
   assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, `Portrait changed: ${name}`);
 }
 assert(app.includes('asset("assets/images/james-m-spencer-studio-headshot.jpg")'), "The introduction must reference the original portrait");
-const portraitRules = [...css.matchAll(/\.portrait-print img\s*\{([^}]+)\}/g)].map(match => match[1]);
+const portraitRules = [...css.matchAll(/\.portrait img\s*\{([^}]+)\}/g)].map(match => match[1]);
 assert(portraitRules.length > 0);
 assert(portraitRules.every(rule => !/object-fit:\s*cover/.test(rule)), "Portrait cropping is not allowed");
 assert(portraitRules.some(rule => /object-fit:\s*contain/.test(rule) && /height:\s*auto/.test(rule)));
@@ -76,8 +79,19 @@ assert(!/<source[^>]*media=/.test(app), "Avoid a second mobile-only hero request
 assert(existsSync(new URL("../public/assets/resume/james-m-spencer-resume.pdf", import.meta.url)));
 assert(html.includes('rel="canonical"'));
 assert(html.includes('content="https://jamesspencer-source.github.io/james-spencer-personal-site/og.png"'));
-for (const key of ["phage.svg", "boston.svg", "monogram.svg", "hms-quad-brett-wharton.jpg", "lmnop-conference-photo-2026-sf.jpg"]) {
+for (const key of ["hms-quad-brett-wharton.jpg", "lmnop-conference-photo-2026-sf.jpg"]) {
   assert(existsSync(new URL("../public/assets/images/" + key, import.meta.url)), `Missing image: ${key}`);
   assert(app.includes(`asset("assets/images/${key}")`), `Image not used: ${key}`);
 }
+for (const retired of ["monogram.svg", "boston.svg", "phage.svg"]) {
+  assert(!app.includes(retired) && !html.includes(retired), `Retired graphic in use: ${retired}`);
+  assert(!existsSync(new URL("../public/assets/images/" + retired, import.meta.url)), `Old graphic published: ${retired}`);
+}
+assert.equal(app.match(/sizes="([^"]*)"/)?.[1], html.match(/imagesizes="([^"]*)"/)?.[1], "The portrait preload and img must agree");
+const shareImage = readFileSync(new URL("../public/og.png", import.meta.url));
+assert.equal(shareImage.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Expected a PNG preview");
+assert.equal(shareImage.readUInt32BE(16), 1200, "Check the sharing image width");
+assert.equal(shareImage.readUInt32BE(20), 630, "Check the sharing image height");
+assert(read("public/assets/images/social-preview.svg").includes("james-m-spencer-studio-headshot-720.jpg"));
+assert(!/postmark|portrait-print|instrument-serif/i.test(app + css + read("src/main.tsx")), "Remove old print styling");
 console.log("Site structure, assets, navigation, portrait, and lazy-loading checks passed.");

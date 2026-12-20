@@ -9,12 +9,11 @@
     "check:content": "node scripts/check-content.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check": "npm run check:content && npm run check:site && npm run typecheck && npm run build",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
-    "@fontsource/instrument-serif": "5.3.1",
     "d3-geo": "^3.1.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

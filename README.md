@@ -1,78 +1,42 @@
-# James M. Spencer Personal Site
+# James M. Spencer
 
-Personal profile and work history for GitHub Pages, built with Vite, React, and TypeScript.
+[Professional profile](https://jamesspencer-source.github.io/james-spencer-personal-site/) for James M. Spencer, a research operations leader in Boston. React and TypeScript supply the content and interactions. Vite builds the static site for GitHub Pages.
 
 ## Local development
 
-Use Node.js 22.12 or later. From the repository root:
+Use Node.js 22.12 or later. Run these commands from the repository root.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Then open the local Vite URL shown in the terminal.
+Open the local address printed by Vite. Run `npm run check` before publishing. It checks the content, assets, navigation and types, builds the site, then verifies the rendered HTML. Use `npm run preview` to inspect that build at the Pages base path.
 
-## Build
+## Editing the profile
 
-```bash
-npm run build
-```
+- `src/App.tsx` holds James’s introduction, lab affiliations, program and board responsibilities, education and contact links.
+- `src/professionalContent.ts` supplies the four concurrent appointments, laboratory responsibilities and eight weeks of the [2026 Community Phages program](https://jamesspencer-source.github.io/community-phages-site/schedule/). The program start year is known. The month is unspecified.
+- `src/meetings.ts` holds the conference dates, locations and James’s role. The national meeting in 2027 is still in planning. The participant figures refer to the 2025 meeting.
+- `src/components/ConferenceAtlas.tsx` renders the meeting controls and text. `ConferenceMap.tsx` loads the map geometry as the section approaches the viewport. All four entries remain readable without JavaScript.
+- `src/styles.css` and `src/conference-atlas.css` set the layout and typography. `src/print.css` expands the laboratory responsibilities and lists every meeting with its year on paper. The build serves DM Sans locally. Its license is in `public/assets/font-licenses.txt`.
 
-The production build is emitted to `dist/`.
+The timeline shows when each appointment began. James joined the advisory board in December 2022 and became chair in July 2025. The two lab population ranges describe people James supports. They do not indicate how many people report to him.
 
-## Checks
+## Photos and downloads
 
-```bash
-npm run check
-```
+Keep the original studio portrait and its three approved sizes in `public/assets/images/` unchanged. The layout displays the full frame. The 1,200 × 630 sharing image, `public/og.png`, comes from `public/assets/images/social-preview.svg` and the 720-pixel portrait stored alongside it.
 
-The check script runs source guardrails, TypeScript, and the production build. It blocks known content regressions such as outdated CTA labels, abstract phrasing that has already been rejected, old headshot asset names, former building-name labels in the public UI, and unintended React Three Fiber usage.
+The laboratory section credits Brett Wharton beside his photograph of the Harvard Medical School Quad. See [source and license details](docs/2026-10-hms-quad-hero.md). The conference photograph shows James at UCSF Mission Bay on April 21, 2026. The [meeting notes](docs/2026-10-conference-details.md) describe the sources for the 2026 panels.
 
-## Content and assets
+Keep the existing [public résumé](public/assets/resume/james-m-spencer-resume.pdf) in place until James supplies an approved replacement. The website redesign did not revise this PDF.
 
-- `src/App.tsx` contains the first-person profile, laboratory affiliations, program information and contact links.
-- `src/professionalContent.ts` contains the expandable notes.
-- `src/components/ConferenceAtlas.tsx` contains the meeting details and renders the map only on request. The 2027 meeting is in planning.
-- `src/styles.css` and `src/conference-atlas.css` set the typography and layout. Vite bundles DM Sans and Instrument Serif locally. The license notices are in `public/assets/font-licenses.txt`.
+The asset checks protect the portrait and exclude the previously rejected generated aerial and its nine derivatives. Keep generated campus and skyline substitutes out of the site.
 
-The opening pairs James’s name with the original full-frame portrait. Keep the
-portrait and its three approved sizes under `public/assets/images/` unchanged.
-The monogram, Boston postmark and bacteriophage illustration are original SVGs.
-The link preview is `public/og.png`, rendered from `public/assets/images/social-preview.svg`.
+## Publishing
 
-The laboratory section credits Brett Wharton beside the HMS Quad photograph.
-Source and license details are in `docs/2026-10-hms-quad-hero.md`. The conference
-photograph shows James at UCSF Mission Bay on April 21, 2026.
+`npm run build` produces `dist/`. The compiler renders the profile to HTML at build time, so visitors can follow the page links before React loads. The interactive version uses that same HTML. Run `git diff --check` and review the desktop, tablet and mobile layouts, including keyboard navigation and the conference selectors.
 
-The rejected generated campus aerial and all nine day/dusk/night derivatives
-remain excluded. Do not restore these files, reuse them under other names, or
-add a generated skyline as a substitute. The asset checks block their
-fingerprints as well as their previous paths.
+GitHub Actions publishes only `dist/` under `/james-spencer-personal-site/` on pushes to `main`. Keep the Pages source set to **GitHub Actions** and the `github-pages` environment restricted to `main`. Ordinary direct pushes to `main` remain supported. The branch rules block deletion and force pushes.
 
-Resume source note: on October 3, 2026, James asked to keep using the existing public resume while he prepares a new version. The linked PDF matches his local Public 2026 resume byte for byte and is preserved. Replace it when he supplies the new approved public version; do not relabel the existing PDF as revised.
-
-`npm run check:site` verifies native fragment targets, deferred map loading, rejected image fingerprints, and checksums for the original portrait and its approved full-frame derivatives. See `docs/2026-09-editorial-rebuild.md` for the review comparison and evidence boundaries.
-
-## Deployment
-
-This repository deploys to GitHub Pages through GitHub Actions.
-
-- Production base path: `/james-spencer-personal-site/`
-- Workflow: `.github/workflows/deploy.yml`
-
-When `main` is pushed, the site is built and deployed through the Pages workflow.
-
-The repository's Pages source must be **GitHub Actions**. Do not enable branch-based
-publishing from `main`: the repository contains source files, while the workflow
-publishes only the built `dist/` artifact. The `github-pages` environment allows
-only the `main` branch.
-
-Pull requests run the same checks without publishing. Only the deployment job
-receives Pages and identity-token write permissions, and only `main` can upload
-or deploy a Pages artifact. Actions are pinned to immutable commits; Dependabot
-opens weekly update pull requests for npm packages and GitHub Actions. Updates
-require review and are not automatically merged.
-
-Normal direct updates to `main` remain supported. The branch rules block force
-pushes and deletion without requiring a pull request for ordinary updates.
+[The workflow](.github/workflows/deploy.yml) runs the same checks for pull requests without publishing. Only the deployment job has Pages and identity-token write permissions. Actions use pinned commits. Dependabot proposes weekly updates for npm packages and GitHub Actions for review.

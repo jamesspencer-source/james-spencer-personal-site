@@ -1,32 +1,73 @@
 .atlas {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: start;
-  gap: clamp(32px, 4vw, 60px);
+  gap: clamp(2rem, 4vw, 4rem) var(--column);
 }
 .cities {
   grid-column: 1/-1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-block: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
 }
-.cities button { min-height: 56px; padding: .65rem .5rem; font-weight: 550; }
-.cities button:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; }
-.cities button[aria-pressed=true] { color: white; background: var(--blue); }
+.cities button {
+  position: relative;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 1.05rem .85rem 1.25rem 0;
+  font-size: 1.12rem;
+  color: var(--body);
+  font-weight: 575;
+}
+.cities button span { display: block; }
+.cities button span + span { color: var(--gray); font-weight: 460; font-size: .945rem; }
+.cities button::after { content: ""; position: absolute; height: 3px; inset: auto 0 -1px; }
+.cities button:hover, .cities button[aria-pressed=true] { color: var(--accent); }
+.cities button:hover::after { background: var(--rule); }
+.cities button[aria-pressed=true]::after { background: currentColor; }
 .us { width: 100%; height: auto; }
-.states { fill: #c6d9f0; stroke: var(--paper); stroke-width: 1.75px; }
-.pin { fill: var(--ink); }
-.selected, .ring { fill: var(--blue); }
-.ring { fill-opacity: .14; stroke: var(--blue); stroke-width: 2px; }
-#meeting-details { min-height: 28rem; }
-#meeting-details h4 { font-size: clamp(2rem, 3vw, 2.8rem); margin-block: .35em; }
-#meeting-details dt { margin-top: 1rem; font-weight: 640; }
-.years, .planned { color: var(--blue); font-weight: 620; }
-.planned { margin-top: 1rem; }
-@media (max-width: 740px) {
-  .atlas { grid-template-columns: 1fr; gap: 1.2rem; }
-  .cities { grid-template-columns: repeat(2, 1fr); }
-  .cities button { font-size: .92rem; min-height: 48px; }
-  .us { max-width: 20rem; justify-self: center; }
-  #meeting-details { min-height: 0; }
+.states { fill: #dce7f0; stroke: #fff; stroke-width: 1.7px; }
+.us text { fill: var(--night); font: 590 36px "DM Sans Variable", sans-serif; paint-order: stroke; stroke: white; stroke-width: 5px; stroke-linejoin: round; }
+.map-point { cursor: pointer; }
+.us .pin { fill: #465775; }
+.map-point:hover .pin { stroke: #155b8844; stroke-width: 14px; fill: #155b88; }
+.us text { pointer-events: none; }
+.us .selected, .ring { fill: #116497; }
+.ring { fill-opacity: .12; stroke: var(--accent); stroke-width: 2px; }
+.leader { fill: none; stroke: var(--accent); stroke-width: 2px; }
+.meeting-details { display: grid; }
+.meeting-entry { grid-area: 1 / 1; color: var(--body); font-size: clamp(1rem, 1.22vw, 1.14rem); }
+.meeting-entry[data-active="false"] { visibility: hidden; pointer-events: none; }
+.meeting-entry h4 { color: var(--ink); font-size: clamp(1.28rem, 1.6vw, 1.5rem); }
+.meeting-entry p { margin-top: .65rem; }
+.meeting-entry dl { margin-top: 1.45rem; }
+.meeting-entry dl div { display: grid; grid-template-columns: 7.75rem 1fr; gap: 1rem; padding-top: .85rem; }
+.meeting-entry dt { font-weight: 610; color: var(--ink); font-size: .95em; }
+.meeting-entry .planned { color: var(--accent); font-weight: 600; margin-top: 1.45rem; }
+@media (max-width: 1080px) {
+  .meeting-entry dl div { display: block; }
+}
+@container page (max-width: 51.25em) {
+  .atlas { grid-template-columns: 1fr; gap: 1.6rem; }
+  .cities button { font-size: 1rem; }
+  .us { max-width: 375px; justify-self: center; }
+  .meeting-entry dl { margin-top: .75rem; }
+}
+@container page (max-width: 40em) {
+  .cities { grid-template-columns: repeat(2, 1fr); gap: 2px .7rem; border: none; }
+  .cities button { padding-block: .85rem; padding-right: 0; border-bottom: 1px solid var(--rule); }
+  .cities button span + span { font-size: .87rem; }
+  .us { max-width: 340px; }
+  .us text { font-size: 46px; }
+}
+
+@container page (max-width: 18em) {
+  .cities { grid-template-columns: 1fr; }
+  .cities button { font-size: .92rem; }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 820px) {
+    .cities { grid-template-columns: repeat(2, 1fr); }
+    .atlas { grid-template-columns: 1fr; }
+  }
 }
