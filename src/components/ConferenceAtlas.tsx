@@ -48,7 +48,7 @@ function ConferenceAtlas() {
         ))}
       </div>
       <svg ref={map} className="us" viewBox="0 38 1000 628" width="1000" height="628" role="img"
-        aria-label={`US conference locations in Washington, DC, Boston, San Francisco and New York City. Selected city is ${selected.city}.`}>
+        aria-label={`US conference locations. Selected location is ${selected.city}.`}>
         {requested && (
           <MapBoundary>
             <Suspense fallback={null}>
@@ -60,7 +60,7 @@ function ConferenceAtlas() {
       <div className="meeting-details" id="meeting-details" aria-live="polite" aria-atomic="true">
         {conferenceCities.map(location => (
           <section key={location.id} className="meeting-entry" data-active={location === selected}>
-            <h4 data-years={location.years}>{location.title}</h4>
+            <h4>{location.title}<span className="sr"> ({location.years})</span></h4>
             <p>{location.description}</p>
             <dl>
               {location.facts.map(([label, value]) => (

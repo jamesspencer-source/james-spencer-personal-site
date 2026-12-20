@@ -69,7 +69,7 @@ function Introduction() {
         />
       </figure>
       <div className="summary">
-        <p>I manage the Bernhardt and Abraham labs at Harvard Medical School. I also lead operations for a summer research internship and chair the advisory board for a national network of lab managers.</p>
+        <p>I lead operations for the Bernhardt and Abraham labs at Harvard Medical School. I also chair the advisory board for the Howard Hughes Medical Institute’s network of about 330 lab managers.</p>
         <div className="actions">
           <a className="primary" href="#work">View experience <Icon name="down" /></a>
           <a className="text-link" href={linkedIn}>LinkedIn <Icon name="out" /></a>
@@ -136,9 +136,10 @@ function Laboratories() {
       <div className="wrap">
         <div className="lab-intro">
           <div>
-            <p className="role">Laboratory Manager</p>
+            <p className="role">Laboratory Manager II</p>
             <h2 id="lab-title">Harvard Medical School</h2>
-            <p className="lead">I oversee budgets, hiring and facilities for two research groups in the Department of Microbiology. I support about 40 researchers and staff across the two labs, each led by a Howard Hughes Medical Institute (HHMI) Investigator.</p>
+            <p className="lead">I manage budgets and lead staff hiring for two labs in the Department of Microbiology. I advise Thomas Bernhardt and Jonathan Abraham on when they can fund a new position or invest in equipment.</p>
+            <p className="lab-context">Both are Howard Hughes Medical Institute (HHMI) Investigators. I joined the Bernhardt lab in 2019 and took on the Abraham lab in 2025. I now support about 40 researchers and staff across the two labs.</p>
             <dl className="labs" aria-label="Lab members supported">
               <div>
                 <dt><a href="https://bernhardtlab.com/">Bernhardt Laboratory <Icon name="out" /></a></dt>
@@ -158,7 +159,10 @@ function Laboratories() {
           </figure>
         </div>
         <div className="responsibilities">
-          <h3>Laboratory operations</h3>
+          <div>
+            <h3>Laboratory operations</h3>
+            <p className="mentoring">I often meet postdocs when they interview here. Years later, I get to help some of those same scientists choose equipment for labs of their own.</p>
+          </div>
           <div className="topics">
             {responsibilities.map(item => (
               <details key={item.title} open={item === responsibilities[0] || undefined}>
@@ -179,9 +183,9 @@ function CommunityPhages() {
       <div className="program-copy">
         <p className="role">Operations Lead</p>
         <h2 id="program-title">Community Phages</h2>
-        <p className="lead">Each summer, eight students from Roxbury Community College join us at Harvard Medical School for a paid, eight-week internship. They study bacteriophages, viruses that infect bacteria.</p>
-        <p>Before students arrive, I set up a teaching lab, arrange equipment access and coordinate hiring. I manage the budget and work with a team of 10–15 instructors and staff.</p>
-        <p>I train students and new instructors in lab safety and organize visits to New England Biolabs and Addgene. After the final poster session, I reconcile expenses and close down the lab.</p>
+        <p className="lead">I’ve led operations for this paid, eight‑week research internship since its 2022 pilot. Each summer, eight students from Roxbury Community College join us at Harvard Medical School.</p>
+        <p>I manage the budget and coordinate funding with sponsors. Working with 10–15 instructors and staff, I set up the teaching lab and train students and new instructors in lab safety.</p>
+        <p>In 2025, students isolated and named <a href="https://jamesspencer-source.github.io/community-phages-site/discoveries/">Flashwig and Spartan</a>, two viruses that infect bacteria. Both are now listed in PhagesDB, a public research database.</p>
         <a className="text-link" href="https://jamesspencer-source.github.io/community-phages-site/">Visit Community Phages <Icon name="out" /></a>
       </div>
       <section className="schedule" aria-labelledby="schedule-title">
@@ -214,8 +218,8 @@ function Network() {
           <div>
             <p className="role">Advisory Board Chair</p>
             <h2 id="network-title">Lab Management Network of Professionals</h2>
-            <p className="lead">I joined the LMNOP advisory board in December 2022 and became chair in July 2025. The network connects about 330 lab managers across HHMI.</p>
-            <p>As chair, I set priorities with the board, organize monthly meetings with guest speakers and run a forum where lab managers share advice and resources.</p>
+            <p className="lead">I joined the LMNOP advisory board as conference lead in December 2022 and became chair in July 2025. I now lead monthly meetings for lab managers across HHMI and work with the board to set priorities for training.</p>
+            <p>I connect HHMI teams with the lab managers who use their services. In 2023, I advised the procurement team on how to configure a new purchasing system for research labs.</p>
             <p>In 2026, I helped plan regional meetings in San Francisco and New York. Robin Wray and I co-facilitated the Science Operations Managers panel at both meetings.</p>
           </div>
         </div>
@@ -237,8 +241,8 @@ function Background() {
       <div>
         <h3>University of Massachusetts Amherst</h3>
         <p className="degree">B.S. in Science and Biochemistry, 2018</p>
-        <p>From 2015 to 2018, I worked as a research assistant in Peter Chien’s lab, where I studied how <i>Caulobacter crescentus</i> responds to antibiotic stress.</p>
-        <p>I also served as a Resident Advisor and Peer Trainer from 2016 to 2018. As an elected Area Governor, I recruited and trained a 14‑person executive board, secured funding and organized events for a residential community of about 6,000 students.</p>
+        <p>I took on my first lab management responsibilities while working at the bench in Peter Chien’s lab. As a research assistant from 2015 to 2018, I studied how <i>Caulobacter crescentus</i> responds to antibiotic stress.</p>
+        <p>During two terms as elected Area Governor, I recruited and trained a 14‑person executive board and secured funding for events in a community of about 6,000 students. I also served as a Resident Advisor and Peer Trainer from 2016 to 2018.</p>
       </div>
     </section>
   );
@@ -251,7 +255,7 @@ function Contact() {
         <div className="contact-main">
           <div>
             <h2 id="contact-title">Contact</h2>
-            <p>If you’d like to talk about lab management, research programs or a potential role, you can reach me on LinkedIn.</p>
+            <p>If you’re building a research team or looking for someone to lead operations across labs, I’d be glad to talk.</p>
           </div>
           <div className="actions">
             <a className="primary" href={linkedIn}>Connect on LinkedIn <Icon name="out" /></a>

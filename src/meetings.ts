@@ -1,28 +1,29 @@
 export const conferenceCities = [
   {
-    id: "washington",
-    city: "Washington, DC",
-    coordinates: [-77.0369, 38.9072] as [number, number],
+    id: "chevy-chase",
+    city: "Chevy Chase, MD",
+    coordinates: [-77.07, 38.99] as [number, number],
     years: "2023 and 2025",
     callout: [718, 414],
-    upcoming: "2027 · In planning",
+    upcoming: "Washington, DC area · 2027 · In planning",
     title: "National conferences",
-    description: "Washington hosted the national conferences in 2023 and 2025. The 2025 meeting ran for a week.",
+    description: "My colleagues and I organized both national meetings at HHMI headquarters in Chevy Chase, Maryland.",
     facts: [
       ["2025 participants", "60 lab managers and about 20 institute partners"],
-      ["My role", "I worked with speakers and institute partners on the agenda and coordinated logistics at the venue. I’m helping plan the next meeting in Washington."],
+      ["2025 program", "I coordinated the week’s agenda with speakers and institute partners. Lab managers chose the topics for their peer sessions on the first day."],
     ],
   },
   {
     id: "boston",
     city: "Boston",
-    coordinates: [-71.0589, 42.3601] as [number, number],
+    coordinates: [-71.0895, 42.3623] as [number, number],
     years: "2024",
     callout: [715, 102],
     title: "Boston regional meeting",
-    description: "Lab managers met for a day to compare how they run their labs.",
+    description: "Lab managers compared approaches to budgeting, conflict resolution and career development.",
     facts: [
-      ["My role", "I helped plan the meeting with other lab managers and institute partners."],
+      ["Date and venue", "April 22, 2024 · MIT, Cambridge, MA"],
+      ["My role", "I coordinated the speakers, agenda and venue with lab managers and institute partners."],
     ],
   },
   {
@@ -32,7 +33,7 @@ export const conferenceCities = [
     coordinates: [-122.4194, 37.7749] as [number, number],
     years: "2026",
     title: "San Francisco regional meeting",
-    description: "Lab managers from Northern California, Oregon and Washington met for a day of discussions on purchasing and science operations.",
+    description: "Lab managers from Northern California, Oregon and Washington met to discuss purchasing and science operations.",
     facts: [
       ["Date and venue", "April 21, 2026 · UCSF Mission Bay, William J. Rutter Center"],
       ["Peer sessions", "Lab communication, sustainability, AI, and tools for inventory and organization"],
@@ -46,7 +47,7 @@ export const conferenceCities = [
     coordinates: [-74.006, 40.7128] as [number, number],
     years: "2026",
     title: "New York regional meeting",
-    description: "Lab managers from New York, New Jersey, Pennsylvania and Connecticut met for a day of peer discussions, guidance on purchasing and a research seminar.",
+    description: "Lab managers from New York, New Jersey, Pennsylvania and Connecticut discussed purchasing and attended a research seminar.",
     facts: [
       ["Date and venue", "May 19, 2026 · The Rockefeller University, Welch Hall"],
       ["Peer sessions", "Goal setting, performance assessment, onboarding and offboarding, AI, and budgeting"],

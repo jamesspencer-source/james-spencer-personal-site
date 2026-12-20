@@ -1,6 +1,6 @@
 /* Print the profile as text, independent of the selected city and open topics. */
 @media print {
-  @page { margin: 13mm; }
+  @page { margin: 12mm; }
   :root { --width: 100%; font-size: 9.6pt; line-height: 1.3; }
   #root { container-type: normal; }
   #root :is(.studio, footer, .laboratories) { background: white; color: var(--ink); }
@@ -34,12 +34,12 @@
   .position strong, .position span { display: inline; font-size: 1rem; }
   .position strong { margin-right: .6em; }
   .position span { display: inline-block; margin: 0; font-size: .96rem; }
-  .start .sr { position: static; clip-path: none; white-space: normal; }
+  .start .sr, .meeting-entry h4 .sr { position: static; clip-path: none; white-space: normal; }
   .labs { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin: 7pt 0; }
   .labs > div, .labs > div + div { margin: 0; padding: 5pt 0 0; }
   .labs a, summary { font-size: 1.05rem; }
   details::details-content { display: block; content-visibility: visible; }
-  #root details { margin-top: 5pt; }
+  #root details { margin-top: 4pt; }
   #root summary { color: var(--ink); }
   .network { break-before: page; }
   #root .network .archive { margin-top: 5pt; }
@@ -49,7 +49,6 @@
     visibility: visible; border-top: 1px solid var(--rule); margin: 6pt 0; padding: 4pt 0 0;
   }
   .meeting-entry h4 { font-size: 11pt; }
-  .meeting-entry h4::after { content: " · " attr(data-years); }
   .meeting-entry dl { margin: 0; font-size: .97rem; }
   .meeting-entry dl div { display: grid; padding-top: 2pt; grid-template-columns: 9rem 1fr; }
   .meeting-entry, .background, details, footer { break-inside: avoid; }

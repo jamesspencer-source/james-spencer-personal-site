@@ -9,20 +9,20 @@ export const appointments = [
 
 export const responsibilities = [
   {
-    title: "Budget and staffing decisions",
-    description: "Before a lab hires someone or buys a major piece of equipment, I review spending across funding sources and forecast salary costs. I advise the investigator on what the lab can afford and when.",
+    title: "Financial planning and staffing",
+    description: "Before we open a position, I forecast how long the lab can fund it. I account for existing salaries, planned purchases and the costs each sponsor will cover.",
   },
   {
-    title: "Recruitment and onboarding",
-    description: "I write job postings, interview candidates and select research technicians and assistants. For prospective postdocs, I’m the main contact from interview scheduling and lab visits through the start date.",
+    title: "Hiring and staff development",
+    description: "I lead interviews, select research technicians and assistants, and help plan their training. I’m the main contact for postdoctoral candidates from their first interview through their start date.",
   },
   {
     title: "Capital equipment and facilities",
-    description: "I compare instruments and negotiate prices and service contracts with vendors. I coordinate renovations, delivery, installation and safety reviews. I arrange training and maintenance once the equipment arrives.",
+    description: "I compare purchase, installation and maintenance costs before we choose an instrument. I negotiate prices and service contracts, then coordinate renovations, installation and training.",
   },
   {
-    title: "Safety and compliance",
-    description: "I train new lab members in our shared biosafety level 2 spaces, keep training records current and prepare both labs for inspections. I also coordinate submissions to the biosafety and animal care committees.",
+    title: "Research safety and compliance",
+    description: "I train new lab members to work in shared biosafety level 2 spaces across two buildings. I prepare both labs for inspections and coordinate submissions to the biosafety and animal care committees.",
   },
 ] as const;
 

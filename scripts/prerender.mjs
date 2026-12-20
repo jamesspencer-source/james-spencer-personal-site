@@ -46,6 +46,7 @@ assert.equal(profile.match(/aria-pressed="true"/g)?.length, 1, "Select one city 
 const profileData = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 assert(html.includes(`href="${profileData.url}"`), "Profile address differs from the canonical URL");
 assert(profile.includes(`href="${profileData.mainEntity.sameAs[0]}"`), "LinkedIn URL mismatch");
+assert(profile.includes(`<p class="role">${profileData.mainEntity.jobTitle}</p>`), "Current job title differs from structured data");
 const base = new URL(profileData.url).pathname;
 const files = new Set([new URL(profileData.mainEntity.image).pathname]);
 for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) files.add(asset);
